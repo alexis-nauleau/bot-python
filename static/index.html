@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     index.html : une fausse page de site, avec le widget de chat
+     en bas à droite (comme sur les sites de e-commerce, banques...).
+     ===================================================================== -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon site — avec chatbot</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- ===== Contenu du site (décor, pour montrer le widget en situation) ===== -->
+    <main class="site">
+        <h1>Bienvenue sur mon site</h1>
+        <p>Une question ? Clique sur la bulle en bas à droite pour discuter avec l'assistant.</p>
+    </main>
+
+    <!-- ===== Bouton rond qui ouvre / ferme le chat ===== -->
+    <button id="bulle" class="bulle" aria-label="Ouvrir le chat">💬</button>
+
+    <!-- ===== Fenêtre de chat (cachée au départ grâce à "hidden") ===== -->
+    <section id="fenetre" class="fenetre" hidden aria-label="Chat avec l'assistant">
+        <!-- En-tête : avatar, nom, statut, boutons -->
+        <header class="entete">
+            <div class="avatar">🤖</div>
+            <div class="identite">
+                <strong>Assistant</strong>
+                <span class="statut"><span class="point"></span> En ligne</span>
+            </div>
+            <button id="reset" class="icone" title="Nouvelle conversation">🧹</button>
+            <button id="fermer" class="icone" title="Fermer">✕</button>
+        </header>
+
+        <!-- Zone des messages : remplie par chat.js -->
+        <div id="messages" class="messages"></div>
+
+        <!-- Zone de saisie -->
+        <form id="formulaire" class="saisie">
+            <textarea id="champ" rows="1" placeholder="Écris ton message…" aria-label="Message"></textarea>
+            <button id="envoyer" type="submit" class="envoyer" aria-label="Envoyer">➤</button>
+        </form>
+    </section>
+
+    <script src="/chat.js"></script>
+</body>
+</html>
