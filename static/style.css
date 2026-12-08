@@ -1,0 +1,186 @@
+/* =====================================================================
+   style.css : l'apparence du site et du widget de chat.
+   Les couleurs principales sont regroupées dans des "variables" CSS
+   (--violet, --gris...) : on les change ici, tout le widget suit.
+   ===================================================================== */
+
+:root {
+    --violet: #6d28d9;
+    --violet-clair: #8b5cf6;
+    --gris-fond: #f4f4f5;
+    --gris-texte: #52525b;
+    --rayon: 16px; /* arrondi des coins */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #faf5ff);
+    min-height: 100vh;
+    color: #18181b;
+}
+
+/* ----- Le faux site ----- */
+.site { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
+.site h1 { font-size: 2.5rem; margin-bottom: 8px; }
+.site p { color: var(--gris-texte); font-size: 1.1rem; }
+
+/* ----- La bulle (bouton rond en bas à droite) ----- */
+.bulle {
+    position: fixed;          /* reste au même endroit même si on fait défiler */
+    right: 24px;
+    bottom: 24px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;       /* 50 % = cercle */
+    background: linear-gradient(135deg, var(--violet), var(--violet-clair));
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(109, 40, 217, 0.4);
+    transition: transform 0.2s;
+}
+.bulle:hover { transform: scale(1.08); }
+
+/* ----- La fenêtre de chat ----- */
+.fenetre {
+    position: fixed;
+    right: 24px;
+    bottom: 100px;            /* juste au-dessus de la bulle */
+    width: 380px;
+    height: 560px;
+    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;   /* en-tête / messages / saisie empilés */
+    background: white;
+    border-radius: var(--rayon);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    animation: apparition 0.2s ease-out;
+}
+.fenetre[hidden] { display: none; } /* "hidden" doit gagner sur display: flex */
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sur téléphone : la fenêtre prend tout l'écran */
+@media (max-width: 480px) {
+    .fenetre { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
+}
+
+/* ----- En-tête ----- */
+.entete {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, var(--violet), var(--violet-clair));
+    color: white;
+}
+.avatar {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 20px;
+}
+.identite { flex: 1; display: flex; flex-direction: column; }
+.statut { font-size: 12px; opacity: 0.9; }
+.point {
+    display: inline-block; width: 8px; height: 8px;
+    background: #4ade80; border-radius: 50%;
+}
+.icone {
+    background: rgba(255, 255, 255, 0.15);
+    border: none; color: white;
+    width: 32px; height: 32px; border-radius: 8px;
+    cursor: pointer;
+}
+.icone:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ----- Zone des messages ----- */
+.messages {
+    flex: 1;                  /* prend toute la place restante */
+    overflow-y: auto;         /* barre de défilement si trop de messages */
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fafafa;
+}
+
+/* Une bulle de message (commune aux deux côtés) */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: var(--rayon);
+    line-height: 1.45;
+    white-space: pre-wrap;    /* garde les retours à la ligne de l'IA */
+    word-wrap: break-word;
+    font-size: 14.5px;
+}
+/* Message de l'utilisateur : à droite, en violet */
+.message.utilisateur {
+    align-self: flex-end;
+    background: var(--violet);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+/* Message du bot : à gauche, en gris */
+.message.bot {
+    align-self: flex-start;
+    background: white;
+    color: #18181b;
+    border: 1px solid #e4e4e7;
+    border-bottom-left-radius: 4px;
+}
+
+/* Indicateur "le bot écrit…" : trois points qui sautillent */
+.ecrit { display: inline-flex; gap: 4px; }
+.ecrit span {
+    width: 7px; height: 7px;
+    background: #a1a1aa; border-radius: 50%;
+    animation: saut 1s infinite;
+}
+.ecrit span:nth-child(2) { animation-delay: 0.15s; }
+.ecrit span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes saut {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(-5px); }
+}
+
+/* ----- Zone de saisie ----- */
+.saisie {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e4e4e7;
+    background: white;
+}
+.saisie textarea {
+    flex: 1;
+    resize: none;
+    max-height: 120px;
+    padding: 10px 12px;
+    border: 1px solid #d4d4d8;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14.5px;
+    outline: none;
+}
+.saisie textarea:focus { border-color: var(--violet-clair); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); }
+.envoyer {
+    width: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--violet);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+.envoyer:disabled { opacity: 0.4; cursor: not-allowed; }
